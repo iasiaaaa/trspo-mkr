@@ -1,0 +1,20 @@
+# docker-compose.yml
+version: '3'
+services:
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    ports:
+      - "9000:9000"
+  
+  client:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+    environment:
+      SERVER_HOST: server
+      SERVER_PORT: 9000
+      COLLATZ_COUNT: 100
+    depends_on:
+      - server
